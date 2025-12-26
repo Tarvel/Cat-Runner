@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://doqu0wn4p3p4i"
-path="res://.godot/imported/cat_runner.png-b2e12bf404c0db147c34714f7a1924c6.ctex"
+uid="uid://cbwe44tqdsbx0"
+path="res://.godot/imported/cat_runner.png-c795582beaaf5cd0f664edc3ce6489b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://exports/web/v6/cat_runner.png"
-dest_files=["res://.godot/imported/cat_runner.png-b2e12bf404c0db147c34714f7a1924c6.ctex"]
+source_file="res://exports/web/v9/cat_runner.png"
+dest_files=["res://.godot/imported/cat_runner.png-c795582beaaf5cd0f664edc3ce6489b0.ctex"]
 
 [params]
 

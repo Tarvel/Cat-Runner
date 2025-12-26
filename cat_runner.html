@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>dyno_replica</title>
+		<title>Siggy Runner</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -122,9 +122,10 @@ body {
 	display: none;
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="cat_runner.icon.png" />
-<link rel="apple-touch-icon" href="cat_runner.apple-touch-icon.png"/>
-
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+		<link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png">
+		<link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+		<link rel="manifest" href="favicon_io/site.webmanifest">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -136,8 +137,8 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-logo" src="logo.png" alt="Cat Runner Logo">
-			<div id="status-title">CAT RUNNER</div>
+			<img id="status-logo" src="logo.png" alt="Siggy Runner Logo">
+			<div id="status-title">SIGGY RUNNER</div>
 			<div id="status-progress-container">
 				<progress id="status-progress"></progress>
 				<div id="status-loading-text">Loading...</div>
@@ -147,7 +148,7 @@ body {
 
 		<script src="cat_runner.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":1,"ensureCrossOriginIsolationHeaders":true,"executable":"cat_runner","experimentalVK":false,"fileSizes":{"cat_runner.pck":8336192,"cat_runner.wasm":52126319},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":1,"ensureCrossOriginIsolationHeaders":true,"executable":"cat_runner","experimentalVK":false,"fileSizes":{"cat_runner.pck":8849200,"cat_runner.wasm":52126319},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -210,7 +211,6 @@ const engine = new Engine(GODOT_CONFIG);
 			} catch (err) {
 				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
 			}
-			// There's a chance that installing the service worker would fix the issue
 			Promise.race([
 				serviceWorkerRegistrationPromise.then((registration) => {
 					if (registration != null) {
@@ -218,18 +218,15 @@ const engine = new Engine(GODOT_CONFIG);
 					}
 					return registration;
 				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
 				new Promise((resolve) => {
 					setTimeout(() => resolve(), 2000);
 				}),
 			]).then(() => {
-				// Reload if there was no error.
 				window.location.reload();
 			}).catch((err) => {
 				console.error('Error while registering service worker:', err);
 			});
 		} else {
-			// Display the message as usual
 			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
@@ -257,4 +254,3 @@ const engine = new Engine(GODOT_CONFIG);
 		</script>
 	</body>
 </html>
-
