@@ -1,4 +1,4 @@
-# Cat Runner 🐱
+# Cat Runner
 
 A simple endless runner game where you control a cat that must jump over obstacles and avoid birds in the air.
 
